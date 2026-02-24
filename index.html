@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abridge | Your Deal Room</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --red: #e8342a;
+    --red-hover: #c9281f;
+    --white: #ffffff;
+    --gray: #999999;
+    --light: #f5f5f5;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--black); color: var(--white); min-height: 100vh; }
+
+  /* HEADER */
+  header {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--red);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; color: white;
+  }
+  .logo-text { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+  .header-tag {
+    background: rgba(232,52,42,0.15);
+    border: 1px solid rgba(232,52,42,0.3);
+    color: var(--red);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 40px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero p {
+    font-size: 18px;
+    color: var(--gray);
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: background 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .hero-cta:hover { background: var(--red-hover); }
+
+  /* NAV TABS */
+  .tabs-container {
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    background: var(--dark);
+  }
+  .tab {
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab:hover { color: var(--white); }
+  .tab.active { color: var(--white); border-bottom-color: var(--red); }
+
+  /* MAIN CONTENT */
+  .content { max-width: 1100px; margin: 0 auto; padding: 50px 40px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-header { margin-bottom: 36px; }
+  .section-header h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .section-header p { color: var(--gray); font-size: 15px; }
+
+  /* CARDS GRID */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover { border-color: var(--red); transform: translateY(-2px); }
+  .card-icon {
+    width: 44px; height: 44px;
+    background: rgba(232,52,42,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: var(--gray); line-height: 1.5; margin-bottom: 16px; }
+  .card-link {
+    font-size: 13px;
+    color: var(--red);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* STAT CARDS */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+  .stat-card .num { font-size: 42px; font-weight: 800; color: var(--red); letter-spacing: -2px; }
+  .stat-card .label { font-size: 13px; color: var(--gray); margin-top: 6px; line-height: 1.4; }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .testimonial blockquote { font-size: 16px; line-height: 1.7; color: #ddd; margin-bottom: 16px; font-style: italic; }
+  .testimonial .attribution { font-size: 13px; color: var(--gray); font-weight: 500; }
+  .testimonial .attribution strong { color: var(--white); }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .pricing-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+  }
+  .pricing-card.featured { border-color: var(--red); }
+  .featured-badge {
+    position: absolute;
+    top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pricing-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .pricing-card .price { font-size: 32px; font-weight: 800; color: var(--red); letter-spacing: -1px; margin-bottom: 4px; }
+  .pricing-card .price-sub { font-size: 13px; color: var(--gray); margin-bottom: 24px; }
+  .pricing-features { list-style: none; }
+  .pricing-features li {
+    font-size: 14px;
+    color: #ccc;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pricing-features li:last-child { border: none; }
+  .pricing-features li::before { content: '✓'; color: var(--red); font-weight: 700; flex-shrink: 0; }
+  .pricing-cta {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    background: var(--red);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: none;
+    width: 100%;
+  }
+  .pricing-cta:hover { background: var(--red-hover); }
+
+  /* ROI CALCULATOR */
+  .roi-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  @media (max-width: 700px) { .roi-layout { grid-template-columns: 1fr; } }
+  .roi-inputs { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
+  .roi-results { background: var(--card); border: 1px solid var(--red); border-radius: 12px; padding: 32px; }
+  .roi-inputs h3, .roi-results h3 { font-size: 16px; font-weight: 600; margin-bottom: 24px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; font-size: 12px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 13px; color: var(--gray); margin-bottom: 8px; font-weight: 500; }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--white);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--red); }
+  .result-item { margin-bottom: 24px; }
+  .result-item .result-label { font-size: 13px; color: var(--gray); margin-bottom: 4px; }
+  .result-item .result-value { font-size: 36px; font-weight: 800; color: var(--red); letter-spacing: -1px; }
+  .result-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* NEXT STEPS */
+  .next-steps-list { display: flex; flex-direction: column; gap: 16px; }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .step-num {
+    width: 36px; height: 36px; min-width: 36px;
+    background: rgba(232,52,42,0.15);
+    border: 1px solid rgba(232,52,42,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--red);
+  }
+  .step-content h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+  .step-badge {
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-done { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+  .badge-active { background: rgba(232,52,42,0.15); color: var(--red); border: 1px solid rgba(232,52,42,0.3); }
+  .badge-upcoming { background: rgba(255,255,255,0.05); color: var(--gray); border: 1px solid var(--border); }
+
+  /* MEETING NOTES */
+  .notes-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 20px;
+  }
+  .notes-card .notes-meta { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .notes-meta-item { font-size: 12px; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+  .notes-meta-item span { color: var(--white); font-weight: 500; }
+  .notes-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .notes-body { font-size: 14px; color: #ccc; line-height: 1.8; }
+  .notes-body strong { color: var(--white); }
+
+  /* VIDEO */
+  .video-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .video-thumb {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a1515 100%);
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+  }
+  .play-btn {
+    width: 56px; height: 56px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    transition: transform 0.2s;
+  }
+  .video-thumb:hover .play-btn { transform: scale(1.1); }
+  .video-info { padding: 20px; }
+  .video-info h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .video-info p { font-size: 13px; color: var(--gray); }
+  .video-duration {
+    position: absolute;
+    bottom: 10px; right: 10px;
+    background: rgba(0,0,0,0.7);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 40px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  footer a { color: var(--red); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">A</div>
+    <div class="logo-text">abridge</div>
+  </div>
+  <div class="header-tag">Deal Room</div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Your Dedicated Resource Hub</div>
+  <h1>Everything You Need to<br><span>Move Forward with Abridge</span></h1>
+  <p>All the resources, pricing details, demo videos, and next steps for your team — in one place.</p>
+  <button class="hero-cta" onclick="switchTab('next-steps')">View Next Steps →</button>
+</div>
+
+<div class="tabs-container">
+  <div class="tab active" onclick="switchTab('overview')">Overview</div>
+  <div class="tab" onclick="switchTab('demos')">Demo Videos</div>
+  <div class="tab" onclick="switchTab('case-studies')">Case Studies</div>
+  <div class="tab" onclick="switchTab('pricing')">Pricing</div>
+  <div class="tab" onclick="switchTab('roi')">ROI Calculator</div>
+  <div class="tab" onclick="switchTab('next-steps')">Meeting Notes & Next Steps</div>
+  <div class="tab" onclick="switchTab('solution-design')">Solution Design & Deployment</div>
+</div>
+
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="overview">
+    <div class="section-header">
+      <h2>Why Abridge</h2>
+      <p>Enterprise-grade AI for clinical conversations — trusted by the largest healthcare systems.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num">78%</div><div class="label">Decrease in cognitive load (Christus Health)</div></div>
+      <div class="stat-card"><div class="num">90%</div><div class="label">Of clinicians give more undivided attention (Corewell)</div></div>
+      <div class="stat-card"><div class="num">53%</div><div class="label">Improvement in professional fulfillment (UVM)</div></div>
+      <div class="stat-card"><div class="num">86%</div><div class="label">Of clinicians do less after-hours work (Lee Health)</div></div>
+    </div>
+    <div class="grid">
+      <a class="card" href="#" onclick="switchTab('demos'); return false;">
+        <div class="card-icon">🎥</div>
+        <h3>Demo Videos</h3>
+        <p>Watch Abridge in action across clinical, nursing, and revenue cycle workflows.</p>
+        <div class="card-link">Watch demos →</div>
+      </a>
+      <a class="card" href="#" onclick="switchTab('case-studies'); return false;">
+        <div class="card-icon">📋</div>
+        <h3>Case Studies</h3>
+        <p>Real outcomes from health systems like Mayo Clinic, UPMC, and Emory Healthcare.</p>
+        <div class="card-link">Read stories →</div>
+      </a>
+      <a class="card" href="#" onclick="switchTab('pricing'); return false;">
+        <div class="card-icon">💰</div>
+        <h3>Pricing & Plans</h3>
+        <p>Flexible options designed to scale with your organization. Q1 deals available now.</p>
+        <div class="card-link">View pricing →</div>
+      </a>
+      <a class="card" href="#" onclick="switchTab('roi'); return false;">
+        <div class="card-icon">📈</div>
+        <h3>ROI Calculator</h3>
+        <p>Estimate the financial and time savings Abridge could deliver for your team.</p>
+        <div class="card-link">Calculate ROI →</div>
+      </a>
+      <a class="card" href="#" onclick="switchTab('next-steps'); return false;">
+        <div class="card-icon">✅</div>
+        <h3>Next Steps</h3>
+        <p>Review meeting notes and see where we are in the process together.</p>
+        <div class="card-link">View next steps →</div>
+      </a>
+      <a class="card" href="https://www.abridge.com" target="_blank">
+        <div class="card-icon">🌐</div>
+        <h3>Abridge Website</h3>
+        <p>Explore the full Abridge platform, science, and company information.</p>
+        <div class="card-link">Visit site →</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- DEMOS -->
+  <div class="section" id="demos">
+    <div class="section-header">
+      <h2>Demo Videos</h2>
+      <p>See how Abridge transforms clinical conversations in real time.</p>
+    </div>
+    <div class="grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="play-btn">▶</div>
+          <div class="video-duration">3:42</div>
+        </div>
+        <div class="video-info">
+          <h3>Abridge for Clinicians — Platform Overview</h3>
+          <p>See how Abridge generates contextually aware, billable AI notes in real time.</p>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="play-btn">▶</div>
+          <div class="video-duration">4:15</div>
+        </div>
+        <div class="video-info">
+          <h3>Revenue Cycle — Closing Documentation Gaps</h3>
+          <p>How Abridge captures revenue cycle opportunities at the point of conversation.</p>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="play-btn">▶</div>
+          <div class="video-duration">2:58</div>
+        </div>
+        <div class="video-info">
+          <h3>Nursing Documentation — Future of Care</h3>
+          <p>Pioneering AI-powered documentation workflows for nursing teams.</p>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="play-btn">▶</div>
+          <div class="video-duration">5:10</div>
+        </div>
+        <div class="video-info">
+          <h3>Epic Integration — Seamless Workflow</h3>
+          <p>How Abridge works natively inside Epic from Haiku to Hyperdrive.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDIES -->
+  <div class="section" id="case-studies">
+    <div class="section-header">
+      <h2>Case Studies & Testimonials</h2>
+      <p>Real outcomes from leading health systems across the country.</p>
+    </div>
+    <div class="testimonial">
+      <blockquote>"Abridge has fundamentally changed how our clinicians interact with patients. The reduction in after-hours documentation work has been remarkable — our physicians finally have time to focus on what matters most."</blockquote>
+      <div class="attribution"><strong>CMO, Large Academic Health System</strong> · 2,000+ Physicians</div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"We saw an 86% reduction in after-hours documentation within the first quarter. Clinician satisfaction scores went up, and we saw measurable improvements in note quality and completeness."</blockquote>
+      <div class="attribution"><strong>VP of Clinical Informatics, Lee Health</strong> · Enterprise Deployment</div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"The integration with Epic was seamless. Our teams were up and running within days, and adoption was the fastest we've ever seen for any clinical technology."</blockquote>
+      <div class="attribution"><strong>CIO, Regional Health System</strong> · Multi-site Deployment</div>
+    </div>
+    <div class="grid" style="margin-top: 32px;">
+      <a class="card" href="https://www.abridge.com/customers" target="_blank">
+        <div class="card-icon">🏥</div>
+        <h3>Mayo Clinic</h3>
+        <p>Enterprise-wide expansion to 2,000+ physicians, building on existing nursing documentation efforts.</p>
+        <div class="card-link">Read case study →</div>
+      </a>
+      <a class="card" href="https://www.abridge.com/customers" target="_blank">
+        <div class="card-icon">🏥</div>
+        <h3>Corewell Health</h3>
+        <p>90% of clinicians report giving more undivided attention to patients after deploying Abridge.</p>
+        <div class="card-link">Read case study →</div>
+      </a>
+      <a class="card" href="https://www.abridge.com/customers" target="_blank">
+        <div class="card-icon">🏥</div>
+        <h3>University of Vermont</h3>
+        <p>53% improvement in professional fulfillment scores across the health network.</p>
+        <div class="card-link">Read case study →</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section" id="pricing">
+    <div class="section-header">
+      <h2>Pricing & Plans</h2>
+      <p>Flexible, scalable pricing designed for health systems of all sizes. <strong style="color: var(--red);">Q1 deals available — ask your rep for details.</strong></p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Pilot</h3>
+        <div class="price">Custom</div>
+        <div class="price-sub">For teams evaluating Abridge</div>
+        <ul class="pricing-features">
+          <li>Up to 50 clinicians</li>
+          <li>Core clinical documentation</li>
+          <li>Epic integration</li>
+          <li>Dedicated onboarding support</li>
+          <li>Usage analytics dashboard</li>
+        </ul>
+        <button class="pricing-cta">Talk to your rep</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="featured-badge">⚡ Q1 Deal Available</div>
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <div class="price-sub">For full health system deployment</div>
+        <ul class="pricing-features">
+          <li>Unlimited clinicians</li>
+          <li>Clinicians + Nursing + Revenue Cycle</li>
+          <li>Full Epic & EHR integration</li>
+          <li>Dedicated customer success</li>
+          <li>Advanced analytics & reporting</li>
+          <li>Multilingual support</li>
+          <li>Enterprise SLA & security</li>
+        </ul>
+        <button class="pricing-cta">Get Q1 pricing</button>
+      </div>
+      <div class="pricing-card">
+        <h3>Growth</h3>
+        <div class="price">Custom</div>
+        <div class="price-sub">For expanding deployments</div>
+        <ul class="pricing-features">
+          <li>50–500 clinicians</li>
+          <li>Clinical + Nursing modules</li>
+          <li>Epic integration</li>
+          <li>Customer success manager</li>
+          <li>Quarterly business reviews</li>
+          <li>Volume discounts available</li>
+        </ul>
+        <button class="pricing-cta">Talk to your rep</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROI CALCULATOR -->
+  <div class="section" id="roi">
+    <div class="section-header">
+      <h2>ROI Calculator</h2>
+      <p>Estimate the impact Abridge could have at your organization.</p>
+    </div>
+    <div class="roi-layout">
+      <div class="roi-inputs">
+        <h3>Your Organization</h3>
+        <div class="form-group">
+          <label>Number of Clinicians</label>
+          <input type="number" id="num-clinicians" value="500" oninput="calcROI()">
+        </div>
+        <div class="form-group">
+          <label>Average Clinician Salary (USD)</label>
+          <input type="number" id="avg-salary" value="250000" oninput="calcROI()">
+        </div>
+        <div class="form-group">
+          <label>Avg. Hours Spent on Documentation / Week</label>
+          <input type="number" id="doc-hours" value="3" oninput="calcROI()">
+        </div>
+        <div class="form-group">
+          <label>Est. % Reduction in Documentation Time</label>
+          <input type="number" id="reduction" value="50" min="0" max="100" oninput="calcROI()">
+        </div>
+      </div>
+      <div class="roi-results">
+        <h3>Estimated Annual Impact</h3>
+        <div class="result-item">
+          <div class="result-label">Hours Saved Per Year</div>
+          <div class="result-value" id="hours-saved">—</div>
+        </div>
+        <hr class="result-divider">
+        <div class="result-item">
+          <div class="result-label">Estimated Dollar Value of Time Saved</div>
+          <div class="result-value" id="dollars-saved">—</div>
+        </div>
+        <hr class="result-divider">
+        <div class="result-item">
+          <div class="result-label">Clinician Hours Returned Per Week</div>
+          <div class="result-value" id="hours-week">—</div>
+        </div>
+        <p style="font-size: 12px; color: var(--gray); margin-top: 20px; line-height: 1.6;">Estimates are illustrative. Contact your Abridge rep for a detailed analysis tailored to your health system.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUTION DESIGN -->
+  <div class="section" id="solution-design">
+    <div class="section-header">
+      <h2>Solution Design & Deployment Plan</h2>
+      <p>A tailored plan for how Abridge will be configured, integrated, and rolled out at your organization.</p>
+    </div>
+
+    <!-- Scope -->
+    <div class="notes-card" style="margin-bottom: 20px;">
+      <h3 style="margin-bottom: 20px;">📐 Solution Scope</h3>
+      <div class="grid" style="margin-top: 0;">
+        <div style="background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+          <div style="font-size: 12px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Modules</div>
+          <div style="font-size: 14px; color: #ccc; line-height: 1.8;">
+            ☑ Clinical Documentation<br>
+            ☑ Revenue Cycle<br>
+            ☐ Nursing (Phase 2)<br>
+          </div>
+        </div>
+        <div style="background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+          <div style="font-size: 12px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Deployment Scale</div>
+          <div style="font-size: 14px; color: #ccc; line-height: 1.8;">
+            👤 Users: <strong style="color: white;">[X] Clinicians</strong><br>
+            🏥 Sites: <strong style="color: white;">[X] Locations</strong><br>
+            🌐 Specialties: <strong style="color: white;">[List]</strong>
+          </div>
+        </div>
+        <div style="background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+          <div style="font-size: 12px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">EHR Integration</div>
+          <div style="font-size: 14px; color: #ccc; line-height: 1.8;">
+            🔗 Platform: <strong style="color: white;">Epic</strong><br>
+            📦 Version: <strong style="color: white;">[Haiku / Hyperdrive]</strong><br>
+            ⚙️ SSO: <strong style="color: white;">[Yes / TBD]</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="notes-card" style="margin-bottom: 20px;">
+      <h3 style="margin-bottom: 24px;">🗓 Deployment Timeline</h3>
+      <div class="next-steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Kickoff & Technical Discovery <span style="font-weight: 400; color: var(--gray); font-size: 13px;">· Week 1</span></h3>
+            <p>Align on IT requirements, Epic environment, SSO configuration, and security review. Introduce Abridge implementation team.</p>
+          </div>
+          <div class="step-badge badge-upcoming">Upcoming</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Epic Integration & Configuration <span style="font-weight: 400; color: var(--gray); font-size: 13px;">· Weeks 2–3</span></h3>
+            <p>Deploy Abridge within your Epic environment. Configure note templates, specialty-specific workflows, and user provisioning.</p>
+          </div>
+          <div class="step-badge badge-upcoming">Upcoming</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Champion Training & Soft Launch <span style="font-weight: 400; color: var(--gray); font-size: 13px;">· Week 4</span></h3>
+            <p>Train a cohort of champion clinicians. Collect early feedback and refine workflows before full rollout.</p>
+          </div>
+          <div class="step-badge badge-upcoming">Upcoming</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3>Broad Rollout & Adoption Push <span style="font-weight: 400; color: var(--gray); font-size: 13px;">· Weeks 5–8</span></h3>
+            <p>Full deployment across all sites and users. Live support desk, office hours, and clinician drop-in sessions.</p>
+          </div>
+          <div class="step-badge badge-upcoming">Upcoming</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h3>30-Day Check-In & Optimization <span style="font-weight: 400; color: var(--gray); font-size: 13px;">· Week 10</span></h3>
+            <p>Review adoption metrics, clinician satisfaction, and note quality. Tune configurations based on real-world usage.</p>
+          </div>
+          <div class="step-badge badge-upcoming">Upcoming</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h3>Ongoing Success & Growth Planning <span style="font-weight: 400; color: var(--gray); font-size: 13px;">· Ongoing</span></h3>
+            <p>Quarterly business reviews, expansion to additional modules (nursing, revenue cycle), and continuous improvement cadence.</p>
+          </div>
+          <div class="step-badge badge-upcoming">Upcoming</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Model -->
+    <div class="notes-card">
+      <h3 style="margin-bottom: 20px;">🤝 Support & Success Model</h3>
+      <div class="grid" style="margin-top: 0;">
+        <div style="background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+          <div style="font-size: 20px; margin-bottom: 10px;">👤</div>
+          <h3 style="font-size: 15px; margin-bottom: 8px;">Dedicated CSM</h3>
+          <p style="font-size: 13px; color: var(--gray); line-height: 1.6;">A dedicated Customer Success Manager serves as your primary point of contact throughout the engagement.</p>
+        </div>
+        <div style="background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+          <div style="font-size: 20px; margin-bottom: 10px;">🛠</div>
+          <h3 style="font-size: 15px; margin-bottom: 8px;">Implementation Engineer</h3>
+          <p style="font-size: 13px; color: var(--gray); line-height: 1.6;">A technical implementation engineer handles Epic configuration, SSO, and workflow customization end-to-end.</p>
+        </div>
+        <div style="background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+          <div style="font-size: 20px; margin-bottom: 10px;">📊</div>
+          <h3 style="font-size: 15px; margin-bottom: 8px;">Quarterly Business Reviews</h3>
+          <p style="font-size: 13px; color: var(--gray); line-height: 1.6;">Regular QBRs to review outcomes, adoption data, ROI metrics, and plan for the next phase of growth.</p>
+        </div>
+        <div style="background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 20px;">
+          <div style="font-size: 20px; margin-bottom: 10px;">🎓</div>
+          <h3 style="font-size: 15px; margin-bottom: 8px;">Training & Enablement</h3>
+          <p style="font-size: 13px; color: var(--gray); line-height: 1.6;">Live and on-demand training resources for clinicians, champions, and IT administrators at every stage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="section" id="next-steps">
+    <div class="section-header">
+      <h2>Meeting Notes & Next Steps</h2>
+      <p>A running record of where we are and what comes next.</p>
+    </div>
+
+    <div class="notes-card">
+      <div class="notes-meta">
+        <div class="notes-meta-item">📅 Date: <span>[Meeting Date]</span></div>
+        <div class="notes-meta-item">👥 Attendees: <span>[Names]</span></div>
+        <div class="notes-meta-item">⏱ Duration: <span>45 min</span></div>
+      </div>
+      <h3>Most Recent Meeting Notes</h3>
+      <div class="notes-body">
+        <strong>What we discussed:</strong><br>
+        • Overview of Abridge platform and current pilot progress<br>
+        • Q1 pricing opportunity and deal structure<br>
+        • Growth plan for [Organization] — expansion from pilot to enterprise<br>
+        • Integration requirements and IT timeline<br><br>
+        <strong>Key takeaways:</strong><br>
+        • Strong clinician satisfaction during pilot phase<br>
+        • Interest in moving forward before end of Q1 to lock in pricing<br>
+        • Need to loop in [Stakeholder] for final sign-off<br><br>
+        <strong>Action items:</strong><br>
+        • [Your Name] to share formal pricing proposal by [Date]<br>
+        • [Prospect] to connect with IT re: Epic integration timeline<br>
+        • Schedule follow-up call for week of [Date]
+      </div>
+    </div>
+
+    <div class="next-steps-list">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Initial Discovery Call</h3>
+          <p>Aligned on organizational goals, pain points, and Abridge platform fit.</p>
+        </div>
+        <div class="step-badge badge-done">✓ Complete</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Pilot Launch</h3>
+          <p>Deployed Abridge with a select group of clinicians to validate outcomes and workflow fit.</p>
+        </div>
+        <div class="step-badge badge-done">✓ Complete</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Pilot Review & Pricing Discussion</h3>
+          <p>Review pilot results together and walk through Q1 pricing and growth plan options.</p>
+        </div>
+        <div class="step-badge badge-active">In Progress</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Internal Stakeholder Alignment</h3>
+          <p>Prospect team aligns internally on scope, budget, and timeline for enterprise expansion.</p>
+        </div>
+        <div class="step-badge badge-upcoming">Upcoming</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Contract & Close</h3>
+          <p>Finalize agreement and lock in Q1 pricing before quarter end.</p>
+        </div>
+        <div class="step-badge badge-upcoming">Upcoming</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h3>Enterprise Onboarding</h3>
+          <p>Full deployment with dedicated customer success support and training.</p>
+        </div>
+        <div class="step-badge badge-upcoming">Upcoming</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Powered by <a href="https://www.abridge.com" target="_blank">Abridge</a> · Questions? <a href="mailto:sales@abridge.com">Contact your rep</a></p>
+</footer>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      const ids = ['overview','demos','case-studies','pricing','roi','next-steps','solution-design'];
+      t.classList.toggle('active', ids[i] === id);
+    });
+    document.querySelectorAll('.section').forEach(s => {
+      s.classList.toggle('active', s.id === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function calcROI() {
+    const n = parseFloat(document.getElementById('num-clinicians').value) || 0;
+    const sal = parseFloat(document.getElementById('avg-salary').value) || 0;
+    const hrs = parseFloat(document.getElementById('doc-hours').value) || 0;
+    const red = parseFloat(document.getElementById('reduction').value) / 100 || 0;
+
+    const hrsSavedPerWeek = n * hrs * red;
+    const hrsSavedPerYear = hrsSavedPerWeek * 52;
+    const hourlyRate = sal / 2080;
+    const dollarsSaved = hrsSavedPerYear * hourlyRate;
+
+    document.getElementById('hours-saved').textContent = Math.round(hrsSavedPerYear).toLocaleString();
+    document.getElementById('dollars-saved').textContent = '$' + Math.round(dollarsSaved / 1000).toLocaleString() + 'K';
+    document.getElementById('hours-week').textContent = Math.round(hrsSavedPerWeek).toLocaleString();
+  }
+
+  calcROI();
+</script>
+</body>
+</html>
